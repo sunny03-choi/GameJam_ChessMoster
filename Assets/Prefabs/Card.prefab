@@ -624,8 +624,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uC124\uBA85"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 41906dbf5bc368e4ca777816cf279889, type: 2}
-  m_sharedMaterial: {fileID: 8819192374254847654, guid: 41906dbf5bc368e4ca777816cf279889, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 77a457b5184fbe040aacd2545565bb26, type: 2}
+  m_sharedMaterial: {fileID: 7765571466644633227, guid: 77a457b5184fbe040aacd2545565bb26, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -986,6 +986,7 @@ GameObject:
   - component: {fileID: 4999198120217239079}
   - component: {fileID: 8437212477582122868}
   - component: {fileID: 621016384727969677}
+  - component: {fileID: 5866180192528283506}
   m_Layer: 5
   m_Name: Card
   m_TagString: Untagged
@@ -1088,6 +1089,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2e0a0a4c6feb874ebdc38700cc5715d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardHover
+--- !u!114 &5866180192528283506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7685070494554103641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7448fb3ae1fd184cbe48246a50f5bf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardDrag
 --- !u!1 &9221727774134747249
 GameObject:
   m_ObjectHideFlags: 0
