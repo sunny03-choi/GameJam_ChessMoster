@@ -3,64 +3,100 @@ using UnityEngine;
 
 public class HandManager : MonoBehaviour
 {
-    [Header("참조")]
+    [Header("Card")]
     public GameObject cardPrefab;
     public Transform handArea;
 
-    private List<GameObject> cards = new List<GameObject>();
+    [Header("Layout")]
+    public float radius = 1200f;
+    public float maxAngle = 25f;
+
+    private readonly List<GameObject> cards = new();
 
     private void Start()
     {
-        // 테스트용 카드 5장 생성
         for (int i = 0; i < 5; i++)
         {
             AddCard();
         }
-
-        UpdateHand();
     }
 
     public void AddCard()
     {
-        GameObject newCard = Instantiate(cardPrefab, handArea);
-        cards.Add(newCard);
+        GameObject card =
+            Instantiate(cardPrefab, handArea);
+
+        cards.Add(card);
+
+        UpdateHand();
+    }
+
+    public void RemoveCard(GameObject card)
+    {
+        cards.Remove(card);
+        Destroy(card);
+
+        UpdateHand();
     }
 
     public void UpdateHand()
     {
-        float cardSpacing = 250f;
-        float curveHeight = 120f;
-        float maxAngle = 25f;
+        if (cards.Count == 0)
+            return;
 
-        int count = cards.Count;
-
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < cards.Count; i++)
         {
-            float t = count == 1
-                ? 0.5f
-                : (float)i / (count - 1);
-
             RectTransform rect =
                 cards[i].GetComponent<RectTransform>();
 
-            float x = Mathf.Lerp(
-                -cardSpacing * (count - 1) / 2f,
-                 cardSpacing * (count - 1) / 2f,
-                 t);
+            float t =
+                cards.Count == 1
+                ? 0.5f
+                : (float)i / (cards.Count - 1);
 
-            float y =
-                (1f - Mathf.Pow(t - 0.5f, 2) * 4f)
-                * curveHeight;
+            //----------------------------------
+            // 각도
+            //----------------------------------
 
             float angle =
-                Mathf.Lerp(-maxAngle, maxAngle, t);
+                Mathf.Lerp(
+                    -maxAngle,
+                     maxAngle,
+                     t);
+
+            float rad =
+                angle * Mathf.Deg2Rad;
+
+            //----------------------------------
+            // 원호 위치
+            //----------------------------------
+
+            float x =
+                Mathf.Sin(rad) * radius;
+
+            float y =
+                -(
+                    radius
+                    - Mathf.Cos(rad) * radius
+                );
 
             rect.anchoredPosition =
-                new Vector2(x, y);
+                new Vector2(x, y + 150f);
 
+            //----------------------------------
+            // 회전
+            //----------------------------------            
             rect.localRotation =
-                Quaternion.Euler(0, 0, angle);
+                Quaternion.Euler(
+                    0,
+                    0,
+                    angle);
+
+            //----------------------------------
+            // 렌더 순서
+            //----------------------------------
+
+            rect.SetSiblingIndex(i);
         }
     }
-}              
-              
+}
