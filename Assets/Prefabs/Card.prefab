@@ -1009,11 +1009,11 @@ RectTransform:
   - {fileID: 2164724251893933238}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 405.3125, y: -255.21716}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 405.3125, y: 0}
   m_SizeDelta: {x: -1320, y: -360}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!223 &3384977343828318500
 Canvas:
   m_ObjectHideFlags: 0
@@ -1101,6 +1101,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7448fb3ae1fd184cbe48246a50f5bf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardDrag
+  playArea: {fileID: 0}
 --- !u!1 &9221727774134747249
 GameObject:
   m_ObjectHideFlags: 0

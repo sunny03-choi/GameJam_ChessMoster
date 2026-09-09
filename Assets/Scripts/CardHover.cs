@@ -6,18 +6,20 @@ public class CardHover :
     IPointerEnterHandler,
     IPointerExitHandler
 {
-    [Header("마우스 올리기(호버링)시 카드 자세히 보기")]
-    Vector3 originalScale;
-    Vector2 originalPos;
+    private Vector3 originalScale;
 
-    RectTransform rect;
+    private RectTransform rect;
+
+    private HandManager handManager;
 
     private void Start()
     {
         rect = GetComponent<RectTransform>();
 
         originalScale = transform.localScale;
-        originalPos = rect.anchoredPosition;
+
+        handManager =
+            FindFirstObjectByType<HandManager>();
     }
 
     public void OnPointerEnter(
@@ -28,8 +30,8 @@ public class CardHover :
         transform.localScale =
             originalScale * 1.2f;
 
-        rect.anchoredPosition =
-            originalPos + Vector2.up * 120f;
+        rect.anchoredPosition +=
+            Vector2.up * 120f;
     }
 
     public void OnPointerExit(
@@ -38,7 +40,6 @@ public class CardHover :
         transform.localScale =
             originalScale;
 
-        rect.anchoredPosition =
-            originalPos;
+        handManager.UpdateHand();
     }
 }
