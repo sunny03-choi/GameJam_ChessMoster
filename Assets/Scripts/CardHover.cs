@@ -31,7 +31,7 @@ public class CardHover :
             originalScale * 1.2f;
 
         rect.anchoredPosition +=
-            Vector2.up * 120f;
+            Vector2.up * 220f;
     }
 
     public void OnPointerExit(

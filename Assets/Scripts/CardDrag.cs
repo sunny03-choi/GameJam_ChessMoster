@@ -11,6 +11,7 @@ public class CardDrag :
     private Canvas canvas;
 
     private Vector2 startPos;
+    private HandManager handManager;
 
     [Header("Drop Area")]
     public RectTransform playArea;
@@ -19,6 +20,7 @@ public class CardDrag :
     {
         rectTransform = GetComponent<RectTransform>();
         canvas = GetComponentInParent<Canvas>();
+        handManager = FindFirstObjectByType<HandManager>();
 
         // 자동 연결 (Inspector에 안 넣었을 경우)
         if (playArea == null)
@@ -78,8 +80,9 @@ public class CardDrag :
     {
         Debug.Log("카드 사용!");
 
-        // 임시 처리
-        Destroy(gameObject);
+        handManager.MoveCardToGraveyard(gameObject);
+        //Destroy(gameObject);
+        
 
         // 나중에는
         // BattleManager.Instance.UseCard(cardData);
