@@ -14,6 +14,8 @@ public class HandManager : MonoBehaviour
     public float spacing = 180f;
     public float maxRotation = 22f;
     public float centerLift = 60f;
+    public float fanRadius = 1500f;
+    public float fanVerticalOffset = 220f;
 
     private readonly List<GameObject> cards = new();
 
@@ -121,8 +123,18 @@ public class HandManager : MonoBehaviour
                 maxRotation * 1.5f,
                 Mathf.InverseLerp(3, 10, cards.Count));
 
-        float startX =
-            -(cards.Count - 1) * dynamicSpacing * 0.5f;
+        float halfWidth =
+            (cards.Count - 1) * dynamicSpacing * 0.5f;
+
+        float halfAngle =
+            Mathf.Min(
+                dynamicRotation,
+                Mathf.Asin(
+                    Mathf.Clamp(halfWidth / fanRadius, 0f, 0.99f)) *
+                    Mathf.Rad2Deg);
+
+        float edgeHeight =
+            Mathf.Cos(halfAngle * Mathf.Deg2Rad);
 
         for (int i = 0; i < cards.Count; i++)
         {
@@ -140,21 +152,15 @@ public class HandManager : MonoBehaviour
                     ? 0.5f
                     : (float)i / (cards.Count - 1);
 
-            float x = startX + dynamicSpacing * i;
+            float angle = Mathf.Lerp(-halfAngle, halfAngle, t);
+            float radians = angle * Mathf.Deg2Rad;
 
-            float centerFactor =
-                1f - Mathf.Abs(t * 2f - 1f);
-
-            float y = centerFactor * centerLift;
-
-            float angle =
-                Mathf.Lerp(
-                    dynamicRotation,
-                    -dynamicRotation,
-                    t);
+            float x = Mathf.Sin(radians) * fanRadius;
+            float y = fanVerticalOffset + centerLift +
+                fanRadius * (Mathf.Cos(radians) - edgeHeight);
 
             rect.anchoredPosition = new Vector2(x, y);
-            rect.localRotation = Quaternion.Euler(0, 0, angle);
+            rect.localRotation = Quaternion.Euler(0, 0, -angle);
             rect.SetSiblingIndex(i);
         }
     }

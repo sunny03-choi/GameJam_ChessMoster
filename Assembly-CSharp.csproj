@@ -53,6 +53,7 @@
     <Compile Include="Assets\Scripts\CardHover.cs" />
     <Compile Include="Assets\Scripts\SkillCardType.cs" />
     <Compile Include="Assets\Scripts\SkillCardData.cs" />
+    <Compile Include="Assets\Scripts\BattleUnitState.cs" />
     <Compile Include="Assets\Scripts\CardDrag.cs" />
     <Compile Include="Assets\Scripts\HandManager.cs" />
     <Compile Include="Assets\Scripts\CardData.cs" />
