@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 44ca1735f6d07e04c9cdaccb121c56af
+guid: 959db0dc5bbe6f64b94d0c5679210134
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2702319408698424430
-    second: CardView_0
+      213: -1010281952733911510
+    second: rpg_v4_crossed_bows_arrows_63_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: CardView_0
+      name: rpg_v4_crossed_bows_arrows_63_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 524
-        height: 772
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e6cfc194f21908520800000000000000
-      internalID: 2702319408698424430
+      spriteID: a26ae4caae1caf1f0800000000000000
+      internalID: -1010281952733911510
       vertices: []
       indices: 
       edges: []

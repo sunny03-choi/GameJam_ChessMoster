@@ -51,6 +51,7 @@
   <ItemGroup>
     <Compile Include="Assets\Scripts\GraveyardManager.cs" />
     <Compile Include="Assets\Scripts\CardHover.cs" />
+    <Compile Include="Assets\Scripts\BattleManager.cs" />
     <Compile Include="Assets\Scripts\SkillCardType.cs" />
     <Compile Include="Assets\Scripts\SkillCardData.cs" />
     <Compile Include="Assets\Scripts\BattleUnitState.cs" />

@@ -29,7 +29,7 @@ public class HandManager : MonoBehaviour
         }
     }
 
-    public void AddCard()
+    public void AddCard() //TODO:DeckManager로 옮겨줄 것.
     {
         if (DeckManager.Instance == null)
         {
@@ -62,7 +62,7 @@ public class HandManager : MonoBehaviour
         CardView cardView = card.GetComponent<CardView>();
 
         cardView.SetCard(data);
-        cards.Add(card);
+        //cards.Add(card);
 
         UpdateHand();
     }

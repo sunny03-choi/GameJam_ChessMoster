@@ -23,4 +23,24 @@ public class DeckManager : MonoBehaviour
 
         return card;
     }
+
+    public void shuffleDeck()
+    {
+        /*
+        for (int i = 0; i < deck.Count; i++)
+        {
+            CardData temp = deck[i];
+            int randomIndex = Random.Range(i, deck.Count);
+            deck[i] = deck[randomIndex];
+            deck[randomIndex] = temp;
+        }
+        */
+    }
+
+    public void AddCardTurn(CardData card)
+    {
+        /*
+        deck.Add(card);
+        */
+    }
 }
