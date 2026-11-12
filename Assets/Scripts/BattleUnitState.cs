@@ -1,6 +1,8 @@
 using UnityEngine;
 
-/// <summary>Mutable battle stats for a unit instance; never modifies its card asset.</summary>
+// <summary>
+// 배틀 유닛의 상태를 관리하는 클래스
+// </summary>
 public class BattleUnitState : MonoBehaviour
 {
     public UnitCardData sourceCard;
@@ -9,20 +11,22 @@ public class BattleUnitState : MonoBehaviour
     [SerializeField] private int temporaryAttack;
     [SerializeField] private int maxHealth;
     [SerializeField] private int currentHealth;
+    private DeckManager ownerDeck;
 
     public int Attack => Mathf.Max(0, attack + temporaryAttack);
     public int MaxHealth => maxHealth;
     public int CurrentHealth => currentHealth;
 
-    public void Initialize(UnitCardData card)
+    public void Initialize(UnitCardData card, DeckManager deck)
     {
-        if (card == null)
+        if (card == null || deck == null)
         {
-            Debug.LogError("유닛 상태를 초기화할 UnitCardData가 없습니다.");
+            Debug.LogError("유닛 상태를 초기화할 카드 데이터 또는 소유자의 덱이 없습니다.");
             return;
         }
 
         sourceCard = card;
+        ownerDeck = deck;
         attack = card.attack;
         temporaryAttack = 0;
         maxHealth = Mathf.Max(0, card.health);
@@ -59,5 +63,18 @@ public class BattleUnitState : MonoBehaviour
             return;
 
         currentHealth = Mathf.Max(0, currentHealth - amount);
+        if (currentHealth == 0)
+            LeaveField();
+    }
+
+    public void LeaveField()
+    {
+        if (ownerDeck == null)
+            return;
+
+        ownerDeck.ReturnCard(sourceCard);
+        ownerDeck = null;
+        gameObject.SetActive(false);
+        Destroy(gameObject);
     }
 }

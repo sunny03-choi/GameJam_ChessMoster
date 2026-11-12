@@ -1,46 +1,56 @@
-using UnityEngine;
+// <summary>
+// 플레이어 한 명의 시작 덱, 셔플, 드로우와 카드 반환을 관리한다.
+// </summary>
 using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
 
 public class DeckManager : MonoBehaviour
 {
-    public static DeckManager Instance;
+    [SerializeField] private List<CardData> deck = new();
+    [SerializeField] private TMP_Text deckCountText;
 
-    public List<CardData> deck = new();
+    private List<CardData> drawPile;
+
+    public bool HasValidStartingDeck { get; private set; }
 
     private void Awake()
     {
-        Instance = this;
+        drawPile = deck.FindAll(card => card != null);
+        HasValidStartingDeck = drawPile.Count == 20;
+        UpdateDeckCount();
     }
 
     public CardData DrawCard()
     {
-        if (deck.Count == 0)
+        if (drawPile.Count == 0)
             return null;
 
-        CardData card = deck[0];
+        for (int i = drawPile.Count - 1; i > 0; i--)
+        {
+            int other = Random.Range(0, i + 1);
+            (drawPile[i], drawPile[other]) = (drawPile[other], drawPile[i]);
+        }
 
-        deck.RemoveAt(0);
-
+        int top = drawPile.Count - 1;
+        CardData card = drawPile[top];
+        drawPile.RemoveAt(top);
+        UpdateDeckCount();
         return card;
     }
 
-    public void shuffleDeck()
+    public void ReturnCard(CardData card)
     {
-        /*
-        for (int i = 0; i < deck.Count; i++)
-        {
-            CardData temp = deck[i];
-            int randomIndex = Random.Range(i, deck.Count);
-            deck[i] = deck[randomIndex];
-            deck[randomIndex] = temp;
-        }
-        */
+        if (card == null)
+            return;
+
+        drawPile.Add(card);
+        UpdateDeckCount();
     }
 
-    public void AddCardTurn(CardData card)
+    private void UpdateDeckCount()
     {
-        /*
-        deck.Add(card);
-        */
+        if (deckCountText != null)
+            deckCountText.SetText("{0}", drawPile.Count);
     }
 }

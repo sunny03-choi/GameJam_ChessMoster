@@ -1,3 +1,7 @@
+// <summary>
+// 카드 호버링 시 카드오브젝트 UI를 띄워 갱신하는 스크립트
+// </summary>
+
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -21,9 +25,11 @@ public class CardHover :
 
         originalScale = transform.localScale;
         originalPosition = rect.anchoredPosition;
+    }
 
-        handManager =
-            FindFirstObjectByType<HandManager>();
+    public void Bind(HandManager hand)
+    {
+        handManager = hand;
     }
 
     public void OnPointerEnter(

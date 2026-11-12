@@ -1,3 +1,7 @@
+// <summary>
+// 플레이 영역UI 를 관리하는 스크립트
+// </summary>
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,9 +10,9 @@ public class HandManager : MonoBehaviour
     [Header("Card")]
     public GameObject cardPrefab;
     public Transform handArea;
-
-    [Header("Card Data")]
-    public List<CardData> testCards;
+    [SerializeField] private DeckManager deckManager;
+    [SerializeField] private GraveyardManager graveyardManager;
+    [SerializeField] private BattleManager battleManager;
 
     [Header("Layout")]
     public float spacing = 180f;
@@ -20,22 +24,12 @@ public class HandManager : MonoBehaviour
     private readonly List<GameObject> cards = new();
 
     public IReadOnlyList<GameObject> Cards => cards;
+    public bool HasValidDeck => deckManager != null && deckManager.HasValidStartingDeck;
 
-    private void Start()
+    public void DrawCards(int count)
     {
-        for (int i = 0; i < 5; i++)
-        {
-            AddCard();
-        }
-    }
-
-    public void AddCard() //TODO:DeckManager로 옮겨줄 것.
-    {
-        if (DeckManager.Instance == null)
-        {
-            Debug.LogError("씬에 DeckManager가 없습니다.");
+        if (deckManager == null || battleManager == null || !battleManager.IsTurnInProgress)
             return;
-        }
 
         if (cardPrefab == null || handArea == null)
         {
@@ -44,64 +38,49 @@ public class HandManager : MonoBehaviour
             return;
         }
 
-        if (cardPrefab.GetComponent<CardView>() == null)
+        if (!cardPrefab.TryGetComponent(out CardView cardViewPrefab))
         {
             Debug.LogError("Card Prefab에 CardView가 없습니다.");
             return;
         }
 
-        CardData data = DeckManager.Instance.DrawCard();
-
-        if (data == null)
+        for (int i = 0; i < count; i++)
         {
-            Debug.LogWarning("덱에 뽑을 카드가 없습니다.");
-            return;
+            CardData data = deckManager.DrawCard();
+            if (data == null)
+                break;
+
+            CardView cardView = Instantiate(cardViewPrefab, handArea, false);
+            cardView.SetCard(data);
+            if (cardView.TryGetComponent(out CardDrag drag))
+                drag.Bind(this, battleManager);
+
+            cards.Add(cardView.gameObject);
         }
-
-        GameObject card = Instantiate(cardPrefab, handArea, false);
-        CardView cardView = card.GetComponent<CardView>();
-
-        cardView.SetCard(data);
-        //cards.Add(card);
 
         UpdateHand();
     }
 
-    public void MoveCardToGraveyard(GameObject card)
+    // 스킬 발동이 확정된 뒤 호출한다.
+    public bool TrySetAsideSkill(GameObject card, int turnNumber)
     {
-        if (card == null)
-        {
-            Debug.LogError("무덤으로 이동할 카드가 없습니다.");
-            return;
-        }
+        if (battleManager == null || !battleManager.IsTurnInProgress ||
+            battleManager.TurnNumber != turnNumber || card == null || !cards.Contains(card) ||
+            graveyardManager == null || !card.TryGetComponent(out CardView cardView))
+            return false;
 
-        if (!cards.Contains(card))
-        {
-            Debug.LogWarning("이 카드는 현재 손패 목록에 없습니다.");
-            return;
-        }
-
-        if (GraveyardManager.Instance == null)
-        {
-            Debug.LogError("씬에 GraveyardManager가 없습니다.");
-            return;
-        }
-
-        CardView cardView = card.GetComponent<CardView>();
-
-        if (cardView == null)
-        {
-            Debug.LogError("카드 오브젝트에 CardView가 없습니다.");
-            return;
-        }
-
-        bool moved = GraveyardManager.Instance.AddCard(cardView);
-
-        if (!moved)
-            return;
+        if (!graveyardManager.TrySetAsideSkill(cardView))
+            return false;
 
         cards.Remove(card);
         UpdateHand();
+        return true;
+    }
+
+    public void ReturnUsedSkillsToDeck()
+    {
+        if (graveyardManager != null)
+            graveyardManager.ReturnUsedSkillsToDeck(deckManager);
     }
 
     public void UpdateHand()

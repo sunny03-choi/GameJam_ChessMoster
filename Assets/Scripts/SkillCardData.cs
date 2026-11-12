@@ -1,3 +1,7 @@
+// <summary>
+// 스킬카드의 효과를 정의하는 DB
+// </summary>
+
 using UnityEngine;
 
 [CreateAssetMenu(

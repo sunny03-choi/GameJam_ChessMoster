@@ -1,3 +1,7 @@
+// <summary>
+// 카드 골격을 결정하는 DB
+// </summary>
+
 using UnityEngine;
 
 public abstract class CardData : ScriptableObject

@@ -1,3 +1,8 @@
+
+// <summary>
+// 유닛카드의 스탯을 정의하는 DB
+// </summary>
+
 using UnityEngine;
 
 [CreateAssetMenu(

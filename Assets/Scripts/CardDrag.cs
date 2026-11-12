@@ -1,3 +1,8 @@
+// <summary>
+// 카드 드래그 앤 드롭을 처리하는 스크립트
+// </summary>
+
+
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -10,8 +15,10 @@ public class CardDrag :
     private RectTransform rectTransform;
     private Canvas canvas;
 
-    private Vector2 startPos;
     private HandManager handManager;
+    private BattleManager battleManager;
+    private CardHover hover;
+    private int dragTurn;
 
     [Header("Drop Area")]
     public RectTransform playArea;
@@ -20,7 +27,7 @@ public class CardDrag :
     {
         rectTransform = GetComponent<RectTransform>();
         canvas = GetComponentInParent<Canvas>();
-        handManager = FindFirstObjectByType<HandManager>();
+        hover = GetComponent<CardHover>();
 
         // 자동 연결 (Inspector에 안 넣었을 경우)
         if (playArea == null)
@@ -32,9 +39,26 @@ public class CardDrag :
         }
     }
 
+    public void Bind(HandManager hand, BattleManager battle)
+    {
+        handManager = hand;
+        battleManager = battle;
+        if (hover != null)
+            hover.Bind(hand);
+    }
+
     public void OnBeginDrag(PointerEventData eventData)
     {
-        startPos = rectTransform.anchoredPosition;
+        if (battleManager == null || !battleManager.IsTurnInProgress ||
+            handManager == null || canvas == null)
+            return;
+
+        dragTurn = battleManager.TurnNumber;
+        if (hover != null)
+        {
+            hover.OnPointerExit(eventData);
+            hover.enabled = false;
+        }
 
         // 다른 카드보다 위에 표시
         transform.SetAsLastSibling();
@@ -42,51 +66,37 @@ public class CardDrag :
 
     public void OnDrag(PointerEventData eventData)
     {
+        if (dragTurn == 0)
+            return;
+
         rectTransform.anchoredPosition +=
             eventData.delta / canvas.scaleFactor;
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        if (playArea == null)
-        {
-            Debug.LogWarning("PlayArea가 연결되지 않았습니다.");
-            ReturnToHand();
+        if (dragTurn == 0)
             return;
-        }
 
-        bool isInPlayArea =
+        bool canPlay = battleManager.IsTurnInProgress &&
+            dragTurn == battleManager.TurnNumber &&
+            playArea != null &&
             RectTransformUtility.RectangleContainsScreenPoint(
-                playArea,
-                Input.mousePosition,
-                canvas.worldCamera);
+                playArea, eventData.position, eventData.pressEventCamera);
 
-        if (isInPlayArea)
-        {
-            PlayCard();
-        }
-        else
-        {
-            ReturnToHand();
-        }
+        dragTurn = 0;
+        if (canPlay)
+            RequestCardUse();
+
+        if (hover != null)
+            hover.enabled = true;
+
+        handManager.UpdateHand();
     }
 
-    private void ReturnToHand()
+    private void RequestCardUse()
     {
-        rectTransform.anchoredPosition = startPos;
+        // 소환 또는 발동 시스템에 카드 사용을 요청할 자리.
     }
 
-    private void PlayCard()
-    {
-        Debug.Log("카드 사용!");
-
-        handManager.MoveCardToGraveyard(gameObject);
-        //Destroy(gameObject);
-        
-
-        // 나중에는
-        // BattleManager.Instance.UseCard(cardData);
-        // transform.SetParent(discardPile);
-        // 등으로 확장
-    }
 }
