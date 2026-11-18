@@ -1,3 +1,7 @@
+// <summary>
+// 카메라를 WASD로 이동, Q/E로 회전, 마우스 스크롤로 줌인/줌아웃하는 스크립트
+// </summary>
+
 using UnityEngine;
 
 public class CameraController : MonoBehaviour
