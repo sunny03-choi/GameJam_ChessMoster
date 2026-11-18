@@ -1,6 +1,7 @@
 # 26_SA_GameJam_ChessMoster
 26_SA_GameJam_ChessMoster
 Unity version 6.3 LTS
+https://unity.com/kr/releases/editor/whats-new/6000.3.23f1#installs
 
 파일들 중
 Library
